@@ -18,7 +18,7 @@
 </nav>
 
 <header class="hero" id="top">
-  <iframe id="reel" src="https://www.youtube-nocookie.com/embed/g6yPyFkUmmM?autoplay=1&mute=1&loop=1&playlist=g6yPyFkUmmM&controls=0&playsinline=1&rel=0&enablejsapi=1" allow="autoplay; encrypted-media" title="Video de boda de Doble R Studio" tabindex="-1"></iframe>
+  <video id="reel" src="video/hero.mp4" poster="video/hero.jpg" autoplay muted loop playsinline preload="auto" aria-label="Video de boda de Doble R Studio"></video>
   <div class="in">
     <h1>Doble R Studio</h1>
     <p class="label"><span>Video y fotografía cinematográfica</span><span>Miami &nbsp;·&nbsp; Louisville &nbsp;·&nbsp; Español / English</span></p>
@@ -151,10 +151,10 @@ lb.addEventListener('click', () => lb.close());
 const nav = document.getElementById('nav'), hero = document.getElementById('top');
 new IntersectionObserver(([e]) => nav.classList.toggle('solid', !e.isIntersecting), { rootMargin: '-80px 0px 0px 0px' }).observe(hero);
 const reel = document.getElementById('reel'), pause = document.getElementById('pause');
-const cmd = f => reel.contentWindow.postMessage(JSON.stringify({ event: 'command', func: f, args: '' }), '*');
-let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-if (!playing) { reel.src = reel.src.replace('autoplay=1', 'autoplay=0'); pause.textContent = 'Ver'; }
-pause.addEventListener('click', () => { playing = !playing; cmd(playing ? 'playVideo' : 'pauseVideo'); pause.textContent = playing ? 'Pausa' : 'Ver'; });
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) reel.pause();
+reel.addEventListener('play', () => pause.textContent = 'Pausa');
+reel.addEventListener('pause', () => pause.textContent = 'Ver');
+pause.addEventListener('click', () => reel.paused ? reel.play() : reel.pause());
 </script>
 </body>
 </html>

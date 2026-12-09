@@ -45,13 +45,13 @@ h1, h2, h3, p { margin: 0; }
 
 /* hero: the film full-bleed behind the name */
 .hero { position: relative; height: 100svh; min-height: 620px; overflow: hidden; display: grid; place-items: end center; padding-bottom: 15svh; text-align: center; background: var(--charcoal-2); }
-.hero iframe { position: absolute; top: 50%; left: 50%; width: max(100vw, 177.78svh); height: max(56.25vw, 100svh); transform: translate(-50%, -50%) scale(1.3); border: 0; pointer-events: none; }
+.hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(38,36,34,.5), rgba(38,36,34,.22) 45%, rgba(38,36,34,.7)); }
 .hero .in { position: relative; z-index: 2; padding-inline: 20px; }
 .hero .logo { width: clamp(66px, 6.5vw, 100px); margin: 34px auto 0; }
 .hero h1 { font: 200 clamp(3rem, 10.5vw, 10rem)/.95 var(--sans); letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; }
 .hero .label { margin-top: 28px; }
-.hero .pause { position: absolute; z-index: 3; right: clamp(20px, 4vw, 56px); bottom: 32px; background: none; border: 0; color: var(--ink); cursor: pointer; opacity: .8; }
+.hero .pause { position: absolute; z-index: 3; left: clamp(20px, 4vw, 56px); bottom: 32px; background: none; border: 0; color: var(--ink); cursor: pointer; opacity: .8; }
 .hero .scroll { position: absolute; z-index: 3; left: 50%; bottom: 32px; transform: translateX(-50%); text-decoration: none; opacity: .8; }
 
 /* studio intro */
