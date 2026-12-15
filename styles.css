@@ -109,6 +109,8 @@ h1, h2, h3, p { margin: 0; }
 .rail .film .frame { aspect-ratio: 9 / 16; }
 .rail .film .play { width: 66px; height: 66px; margin: -33px 0 0 -33px; }
 .rail .film h3 { font-size: 1.2rem; }
+.reels.events { padding-top: 0; }
+.events .rail .film .cap { flex-direction: column; gap: 4px; }
 
 /* photography */
 .photo { padding: 140px 0; background: var(--sand); color: var(--ink-dark); }
