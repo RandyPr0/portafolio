@@ -238,9 +238,20 @@
 <a class="chat label" href="https://wa.me/15023419879?text=Hola%2C%20vi%20el%20portafolio%20de%20Doble%20R%20Studio%20y%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener">Chatear</a>
 <dialog id="lb"></dialog>
 <script>
+function stopOthers(cur) {
+  document.querySelectorAll('.film.is-playing').forEach(o => {
+    if (o === cur) return;
+    const f = o.querySelector('.frame');
+    f.innerHTML = o.dataset.orig; f.style.aspectRatio = ''; f.style.height = '';
+    o.classList.remove('is-playing');
+  });
+  cur.dataset.orig = cur.querySelector('.frame').innerHTML;
+}
+document.addEventListener('play', e => document.querySelectorAll('.film video').forEach(v => v !== e.target && v.pause()), true);
 document.querySelectorAll('.film[data-yt]').forEach(a => a.addEventListener('click', e => {
   if (a.classList.contains('is-playing')) return;
   e.preventDefault();
+  stopOthers(a);
   a.classList.add('is-playing');
   a.querySelector('.frame').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="${a.querySelector('h3').textContent}"></iframe>`;
 }));
@@ -251,6 +262,7 @@ document.querySelectorAll('.film[href*="instagram.com/"]').forEach(a => {
     if (a.classList.contains('is-playing')) return;
     const m = a.href.match(/instagram\.com\/(reel|p)\/([\w-]+)/);
     const f = a.querySelector('.frame'), w = f.clientWidth, vert = f.clientHeight > w;
+    stopOthers(a);
     a.classList.add('is-playing');
     if (a.hasAttribute('data-mp4')) {
       f.innerHTML = `<video src="videos/${m[2]}.mp4" poster="${a.querySelector('img').getAttribute('src')}" controls autoplay playsinline style="object-fit:contain;background:#000"></video>`;
