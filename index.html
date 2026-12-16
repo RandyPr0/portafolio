@@ -244,6 +244,19 @@ document.querySelectorAll('.film[data-yt]').forEach(a => a.addEventListener('cli
   a.classList.add('is-playing');
   a.querySelector('.frame').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="${a.querySelector('h3').textContent}"></iframe>`;
 }));
+document.querySelectorAll('.film[href*="instagram.com/"]').forEach(a => {
+  a.removeAttribute('target');
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    if (a.classList.contains('is-playing')) return;
+    const m = a.href.match(/instagram\.com\/(reel|p)\/([\w-]+)/);
+    const f = a.querySelector('.frame'), w = f.clientWidth, vert = f.clientHeight > w;
+    a.classList.add('is-playing');
+    f.style.aspectRatio = 'auto';
+    f.style.height = Math.round(vert ? w * 16 / 9 + 150 : Math.min(w, 540) * 9 / 16 + 220) + 'px';
+    f.innerHTML = `<iframe src="https://www.instagram.com/${m[1]}/${m[2]}/embed/" allow="autoplay; encrypted-media; fullscreen" allowfullscreen scrolling="no" title="${a.querySelector('h3').textContent}"></iframe>`;
+  });
+});
 const lb = document.getElementById('lb');
 document.querySelectorAll('.gallery a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); const im = new Image(); im.src = a.href; im.alt = a.querySelector('img').alt; lb.replaceChildren(im); lb.showModal(); }));
 lb.addEventListener('click', () => lb.close());
