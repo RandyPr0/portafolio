@@ -242,7 +242,7 @@ function stopOthers(cur) {
   document.querySelectorAll('.film.is-playing').forEach(o => {
     if (o === cur) return;
     const f = o.querySelector('.frame');
-    f.innerHTML = o.dataset.orig; f.style.aspectRatio = ''; f.style.height = '';
+    f.innerHTML = o.dataset.orig; f.style.aspectRatio = ''; f.style.height = ''; f.style.maxHeight = '';
     o.classList.remove('is-playing');
   });
   cur.dataset.orig = cur.querySelector('.frame').innerHTML;
@@ -266,6 +266,7 @@ document.querySelectorAll('.film[href*="instagram.com/"]').forEach(a => {
     a.classList.add('is-playing');
     if (a.hasAttribute('data-mp4')) {
       f.innerHTML = `<video src="videos/${m[2]}.mp4" poster="${a.querySelector('img').getAttribute('src')}" controls autoplay playsinline style="object-fit:contain;background:#000"></video>`;
+      f.querySelector('video').addEventListener('loadedmetadata', e => { const v = e.target; f.style.aspectRatio = v.videoWidth + ' / ' + v.videoHeight; f.style.maxHeight = '85vh'; });
       return;
     }
     f.style.aspectRatio = 'auto';
