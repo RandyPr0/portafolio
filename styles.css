@@ -173,3 +173,6 @@ html { scroll-padding-top: 90px; }
 .chat:hover { background: var(--bronze); }
 .chat:focus-visible { outline: 2px solid var(--bronze); outline-offset: 3px; }
 @media (max-width: 860px) { .chat { padding: 10px 16px; right: 14px; bottom: 14px; } }
+#detras .rail { justify-content: safe center; }
+.nav .links a { white-space: nowrap; }
+@media (min-width: 861px) { .nav { column-gap: 20px; } .nav .links { gap: clamp(9px, 1.15vw, 24px); } .nav .links a { font-size: clamp(8.5px, .68vw, 11px); letter-spacing: .12em; } .nav .mark { font-size: clamp(13px, 1.1vw, 20px); letter-spacing: .18em; } }
